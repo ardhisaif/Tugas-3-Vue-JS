@@ -1,0 +1,70 @@
+<template id="tpl-order">
+  <div class="order-form-wrap">
+    <div class="info-box" style="margin-bottom:16px;">
+      <strong>No. DO (otomatis):</strong>
+      <span style="font-family:var(--mono);font-size:15px;font-weight:700;color:var(--accent);margin-left:8px;">
+        {{ nextNoDO }}
+      </span>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-field">
+        <label>NIM <span class="required">*</span></label>
+        <input type="text" :class="{ 'is-invalid': errors.nim }"
+               v-model.trim="form.nim" placeholder="Masukkan NIM" @keyup.enter="submit">
+        <span class="field-error" v-if="errors.nim">{{ errors.nim }}</span>
+      </div>
+      <div class="form-field">
+        <label>Nama Mahasiswa <span class="required">*</span></label>
+        <input type="text" :class="{ 'is-invalid': errors.nama }"
+               v-model.trim="form.nama" placeholder="Nama lengkap" @keyup.enter="submit">
+        <span class="field-error" v-if="errors.nama">{{ errors.nama }}</span>
+      </div>
+      <div class="form-field">
+        <label>Ekspedisi <span class="required">*</span></label>
+        <select v-model="form.ekspedisi" :class="{ 'is-invalid': errors.ekspedisi }">
+          <option value="">— Pilih Ekspedisi —</option>
+          <option v-for="e in ekspedisi" :key="e.kode" :value="e.nama">{{ e.nama }}</option>
+        </select>
+        <span class="field-error" v-if="errors.ekspedisi">{{ errors.ekspedisi }}</span>
+      </div>
+      <div class="form-field" style="grid-column: span 2;">
+        <label>Paket Bahan Ajar <span class="required">*</span></label>
+        <select v-model="form.paketKode" :class="{ 'is-invalid': errors.paketKode }">
+          <option value="">— Pilih Paket —</option>
+          <option v-for="pk in paket" :key="pk.kode" :value="pk.kode">
+            [{{ pk.kode }}] {{ pk.nama }}
+          </option>
+        </select>
+        <span class="field-error" v-if="errors.paketKode">{{ errors.paketKode }}</span>
+      </div>
+    </div>
+
+    <div class="paket-detail-box" v-if="selectedPaket">
+      <div class="paket-title">📦 {{ selectedPaket.nama }} — Isi Paket:</div>
+      <ul>
+        <li v-for="(mk, i) in selectedPaket.isi" :key="i">{{ mk }}</li>
+      </ul>
+    </div>
+    <div class="total-harga-box" v-if="selectedPaket">
+      <span class="label">Total Harga Paket</span>
+      <span class="value">{{ selectedPaket.harga | formatRupiah }}</span>
+    </div>
+
+    <div class="form-grid" style="margin-top:14px;">
+      <div class="form-field">
+        <label>Tanggal Kirim</label>
+        <input type="text" :value="form.tanggalKirim | formatTanggal" readonly>
+      </div>
+      <div class="form-field">
+        <label>Total Harga</label>
+        <input type="text" :value="form.total | formatRupiah" readonly>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:16px;">
+      <button type="button" class="btn btn-secondary" @click="resetForm">↺ Reset</button>
+      <button type="button" class="btn btn-primary" @click="submit">Buat Pemesanan</button>
+    </div>
+  </div>
+</template>

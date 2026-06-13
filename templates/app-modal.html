@@ -1,0 +1,16 @@
+<template id="tpl-modal">
+  <div class="modal-overlay" v-show="isOpen" @click.self="close">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>{{ title }}</h2>
+        <button type="button" class="btn-close" @click="close">✕</button>
+      </div>
+      <div class="modal-body">
+        <slot></slot>
+      </div>
+      <div class="modal-footer" v-if="showFooter">
+        <slot name="footer"></slot>
+      </div>
+    </div>
+  </div>
+</template>
